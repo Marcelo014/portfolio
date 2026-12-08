@@ -2,13 +2,18 @@
 
 import { motion } from "framer-motion";
 
-export default function FadeInSection({ children }) {
+// Fades its children up the first time they scroll into view. The `reveal` class
+// lets globals.css force everything visible, with no animation, under
+// prefers-reduced-motion (that override also covers the server-rendered HTML,
+// so there is no hidden-until-hydrated flash and no hydration mismatch).
+export default function FadeInSection({ children, className = "" }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      className={`reveal ${className}`}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.15 }}
     >
       {children}
     </motion.div>
